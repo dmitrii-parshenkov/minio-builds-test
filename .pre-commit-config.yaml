@@ -1,0 +1,40 @@
+---
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+  # - repo: https://github.com/hadolint/hadolint
+  #   rev: v2.12.0
+  #   hooks:
+  #     - id: hadolint-docker
+  #       name: Lint Dockerfiles
+  #       description: Runs hadolint Docker image to lint Dockerfiles
+  #       language: docker_image
+  #       types: ['dockerfile']
+  #       entry: ghcr.io/hadolint/hadolint hadolint
+  #       args:
+  #         [
+  #           --ignore=DL3008,
+  #           --ignore=DL3018,
+  #           --ignore=DL3002,
+  #           --ignore=SC2086,
+  #           --ignore=DL3013,
+  #           --ignore=DL3059,
+  #           --ignore=DL3007,
+  #         ]
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.7
+    hooks:
+      - id: actionlint
+        name: Lint GitHub Actions workflow files
+        description: Runs actionlint to lint GitHub Actions workflow files
+        language: golang
+        types: ['yaml']
+        files: ^\.github/workflows/
+        entry: actionlint

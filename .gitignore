@@ -1,0 +1,22 @@
+#OS junk files
+[Tt]humbs.db
+*.DS_Store
+*.pyc
+*.bak
+*.csv
+*.backup
+*.tfstate
+*.terraform
+*.iso
+*.box
+*.ova
+*.ovf
+*.vdi
+.temp
+.vscode
+__pycache__
+temp
+node_modules
+.python-version
+*egg-info
+.env
